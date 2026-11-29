@@ -28,10 +28,9 @@ outputs/reference/
 data/reference/
 datasets/reference/
 
-# Generated samples from experimental runs (ngoại trừ ảnh báo cáo nhỏ trong outputs/data_analysis/)
-outputs/samples/**/images/
-outputs/samples/**/*.png
-outputs/samples/**/manifest.json
+# Generated samples from experimental runs (Tuyệt đối không commit theo Mục 5)
+outputs/samples/*
+!outputs/samples/.gitkeep
 
 # Evaluation caches & temporary smoke outputs (Tuyệt đối không commit theo Mục 5)
 outputs/cache/
