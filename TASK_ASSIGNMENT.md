@@ -28,7 +28,7 @@ Cấu trúc config đề xuất:
 
 ```text
 configs/
-  datasets/
+  datasets_config/
     celeba.yaml
     fashion_mnist.yaml
     cifar10.yaml

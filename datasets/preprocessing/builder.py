@@ -10,6 +10,7 @@ from .celeba import load_celeba, CELEBA_ATTRIBUTES
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 def load_yaml_config(config_path):
+    """Load dataset YAML, including paths used before the directory rename."""
     """
     Nạp cấu hình YAML từ đường dẫn được truyền vào hoặc configs/datasets_config.
     """

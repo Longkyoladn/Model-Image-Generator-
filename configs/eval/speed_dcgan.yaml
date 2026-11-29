@@ -15,6 +15,6 @@ smoke:
 
 targets:
   - model: dcgan
-    checkpoint: auto
+    checkpoint: outputs/checkpoints/dcgan/cifar10/base/checkpoint_final.pt
     run_name: dcgan_cifar10_base
     trainer_config: "configs/dcgan/cifar10/base.yaml"
