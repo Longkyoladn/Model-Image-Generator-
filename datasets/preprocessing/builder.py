@@ -11,21 +11,20 @@ PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(_
 
 def load_yaml_config(config_path):
     """Load dataset YAML, including paths used before the directory rename."""
+    """
+    Nạp cấu hình YAML từ đường dẫn được truyền vào hoặc configs/datasets_config.
+    """
     candidates = [
         config_path,
         os.path.join(PROJECT_ROOT, config_path),
     ]
-    normalized_path = config_path.replace("\\", "/")
-    config_dir = "configs/datasets_config"
-    if "configs/datasets/" in normalized_path:
-        renamed_path = normalized_path.replace("configs/datasets/", f"{config_dir}/")
-        candidates.extend([renamed_path, os.path.join(PROJECT_ROOT, renamed_path)])
-    elif f"{config_dir}/" not in normalized_path:
+    if "configs/datasets_config/" not in config_path.replace("\\", "/"):
+        folder = "configs/datasets_config"
         candidates.extend([
-            os.path.join(config_dir, config_path),
-            os.path.join(PROJECT_ROOT, config_dir, config_path),
+            os.path.join(folder, config_path),
+            os.path.join(PROJECT_ROOT, folder, config_path)
         ])
-
+            
     for c in candidates:
         if os.path.exists(c) and os.path.isfile(c):
             with open(c, "r", encoding="utf-8") as f:
