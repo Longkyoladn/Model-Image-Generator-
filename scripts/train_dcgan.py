@@ -29,7 +29,7 @@ import yaml
 from evaluation.common import git_commit, normalize_config, sync
 from evaluation.calibrate import device_key
 from datasets.preprocessing.builder import build_dataloader
-from models.gan import DCGAN, DCGANTrainer
+from src.models.gan import DCGAN, DCGANTrainer
 
 # Thử import save_grid từ scripts/render_samples.py để đồng nhất kiểu lưới ảnh của nhóm
 try:

@@ -1,6 +1,6 @@
 """
 Package mô hình DCGAN (Deep Convolutional Generative Adversarial Networks) - Task 3.2.
-Cung cấp load_model và build_trainer theo chuẩn interface của toàn bộ dự án (models/interface.py).
+Cung cấp load_model và build_trainer theo chuẩn interface của toàn bộ dự án (src/interface.py).
 """
 
 from __future__ import annotations
@@ -10,7 +10,7 @@ from pathlib import Path
 import yaml
 import torch
 
-from models.interface import GenerativeModel, Trainer
+from src.interface import GenerativeModel, Trainer
 from .generator import Generator, weights_init
 from .discriminator import Discriminator
 from .dcgan import DCGAN, DCGANTrainer
@@ -93,13 +93,13 @@ def build_trainer(config: str, device: str = "cpu") -> Trainer:
     # Trường hợp 2: Đường dẫn file cấu hình YAML
     cfg_path = Path(config)
     if not cfg_path.is_absolute():
-        repo_root = Path(__file__).resolve().parents[2]
+        repo_root = Path(__file__).resolve().parents[3]
         cand = repo_root / cfg_path
         if cand.exists():
             cfg_path = cand
 
     if not cfg_path.exists():
-        raise FileNotFoundError(f"[models/gan] Không tìm thấy file cấu hình: {config}")
+        raise FileNotFoundError(f"[src/models/gan] Không tìm thấy file cấu hình: {config}")
 
     with open(cfg_path, "r", encoding="utf-8") as f:
         cfg = yaml.safe_load(f)

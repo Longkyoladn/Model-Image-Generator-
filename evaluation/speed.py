@@ -38,7 +38,7 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # gốc repo, xem configs/common.py
 
 from configs.common import git_commit, sync  # noqa: E402
-from models.interface import GenerativeModel, check_contract, load_model  # noqa: E402
+from src.interface import GenerativeModel, check_contract, load_model  # noqa: E402
 
 
 def environment_info(device: torch.device) -> dict:

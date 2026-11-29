@@ -20,7 +20,7 @@ if str(ROOT) not in sys.path:
 
 from configs.common import git_commit, normalize_config
 from datasets.preprocessing.builder import build_dataloader
-from models.interface import load_trainer
+from src.interface import load_trainer
 
 
 def main() -> None:

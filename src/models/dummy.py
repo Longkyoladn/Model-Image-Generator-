@@ -4,8 +4,8 @@ KHÔNG dùng cho kết quả báo cáo. File này có ba vai trò:
 
 1. Chạy thử toàn bộ pipeline khi chưa có checkpoint thật (speed.py, flops.py,
    calibrate.py, render_samples.py, aggregate_results.py).
-2. Làm **mẫu tham chiếu** cho package thật (`models/vae`, `models/gan`,
-   `models/ddpm`): mỗi package phải cung cấp đúng các thành phần dưới đây,
+2. Làm **mẫu tham chiếu** cho package thật (`src/models/vae`, `src/models/gan`,
+   `src/models/ddpm`): mỗi package phải cung cấp đúng các thành phần dưới đây,
    cùng tên, cùng kiểu trả về.
 
     Thành phần bắt buộc của package       | Trong file này
@@ -32,7 +32,7 @@ from __future__ import annotations
 import torch
 from torch import nn
 
-from models.interface import GenerativeModel, Trainer
+from src.interface import GenerativeModel, Trainer
 
 LATENT_DIM = 16
 

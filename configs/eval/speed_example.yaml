@@ -30,7 +30,7 @@ smoke:
 
 # Mỗi target là một (checkpoint, biến thể sampler).
 #   model           vae | dcgan | ddpm
-#   loader_module   chỉ dùng cho mô hình giả (models.dummy); mô hình thật thì XÓA dòng này
+#   loader_module   chỉ dùng cho mô hình giả (src.models.dummy); mô hình thật thì XÓA dòng này
 #   checkpoint      "auto" = smoke test tự tạo checkpoint giả; mô hình thật điền đường dẫn .pt
 #   run_name        trùng run_name trong metadata của run (mục 4.3)
 #   label           phân biệt biến thể sampler của cùng một checkpoint; VAE/DCGAN để trống
@@ -46,19 +46,19 @@ smoke:
 #   run_metadata    (tuỳ chọn) file kind = "run" do script train ghi ra, để kiểm tra schema
 targets:
   - model: vae
-    loader_module: models.dummy
+    loader_module: src.models.dummy
     checkpoint: auto
     run_name: vae_smoke
     trainer_config: "vae:16:cifar10"
 
   - model: dcgan
-    loader_module: models.dummy
+    loader_module: src.models.dummy
     checkpoint: auto
     run_name: dcgan_smoke
     trainer_config: "dcgan:16:cifar10"
 
   - model: ddpm
-    loader_module: models.dummy
+    loader_module: src.models.dummy
     checkpoint: auto
     run_name: ddpm_smoke
     label: ddim100       # dòng chính của bảng (mục 2.6)
@@ -68,7 +68,7 @@ targets:
     trainer_config: "ddpm:16:cifar10"
 
   - model: ddpm
-    loader_module: models.dummy
+    loader_module: src.models.dummy
     checkpoint: auto
     run_name: ddpm_smoke
     label: ddpm500

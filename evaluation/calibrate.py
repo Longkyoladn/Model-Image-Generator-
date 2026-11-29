@@ -33,7 +33,7 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # gốc repo, xem configs/common.py
 
 from configs.common import git_commit, normalize_config, sync  # noqa: E402
-from models.interface import load_trainer  # noqa: E402
+from src.interface import load_trainer  # noqa: E402
 
 
 def device_key(device: torch.device, num_gpus: int = 1) -> str:

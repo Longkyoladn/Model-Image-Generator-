@@ -1,6 +1,6 @@
 """
 DCGAN kế thừa GenerativeModel và DCGANTrainer kế thừa Trainer
-Tuân thủ toàn bộ hợp đồng interface tại models/interface.py.
+Tuân thủ toàn bộ hợp đồng interface tại src/interface.py.
 """
 
 from __future__ import annotations
@@ -11,7 +11,7 @@ from pathlib import Path
 import torch
 from torch import nn
 
-from models.interface import GenerativeModel, Trainer
+from src.interface import GenerativeModel, Trainer
 from .generator import Generator
 from .discriminator import Discriminator
 
