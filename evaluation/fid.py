@@ -270,7 +270,11 @@ def _compute_reference_cache_key(
     """Tạo khóa cache gắn chặt với config, split, file manifest, extractor mode và library version."""
     lib_ver = pkg_version("clean-fid") if cleanfid else "unknown"
     resolved_eval_hash = eval_config_hash or _sha256_file(ROOT / "configs" / "eval" / "fid.yaml") or "none"
-    dataset_cfg_hash = _sha256_file(ROOT / "configs" / "datasets" / f"{dataset}.yaml") or "none"
+    dataset_cfg_hash = (
+        _sha256_file(ROOT / "configs" / "datasets" / f"{dataset}.yaml")
+        or _sha256_file(ROOT / "configs" / "datasets_config" / f"{dataset}.yaml")
+        or "none"
+    )
     split_file_hash = _sha256_file(ROOT / "datasets" / "splits" / f"{dataset}_split.json") or "none"
     folder_meta_hash = _sha256_file(data_dir / "metadata.json") or "none"
     folder_manifest_hash = _sha256_file(data_dir / "manifest.json") or "none"

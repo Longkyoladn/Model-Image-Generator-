@@ -52,7 +52,8 @@ credentials.json
 .ipynb_checkpoints/
 */.ipynb_checkpoints/*
 
-# OS specific files
+# OS & IDE specific files (tránh commit đường dẫn cá nhân theo Mục 5)
+.vscode/
 .DS_Store
 Thumbs.db
 

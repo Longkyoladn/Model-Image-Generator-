@@ -17,3 +17,5 @@ targets:
     checkpoint: outputs/checkpoints/celeba/vae/vae_celeba_full/best.pt
     run_name: vae_celeba_full
     trainer_config: configs/vae/celeba/base.yaml
+    quality: outputs/metrics/quality/celeba__vae__vae_celeba_full.json
+    run_metadata: outputs/metrics/runs/celeba__vae__vae_celeba_full.json
