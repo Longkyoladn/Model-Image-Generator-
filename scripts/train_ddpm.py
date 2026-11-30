@@ -671,50 +671,6 @@ def evaluate_saved_checkpoints_kid(
     return curve
 
 
-def benchmark_training_throughput(
-    config_path: str | Path,
-    device: str | None = None,
-    warmup_steps: int = 20,
-    measure_steps: int = 200,
-    step_budgets: tuple[int, ...] = (80000, 100000, 120000, 150000, 200000),
-) -> dict[str, Any]:
-    """Đo throughput, thời gian mỗi step, peak VRAM và ước lượng giờ train cho Stage 2."""
-    cfg, resolved = load_ddpm_config(config_path)
-    dev = torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
-    trainer = DDPMTrainer(cfg, device=dev, config_path=normalize_config(str(resolved)))
-    batch = torch.rand(trainer.batch_size, *trainer.image_shape, device=dev) * 2.0 - 1.0
-
-    for _ in range(warmup_steps):
-        trainer.train_step(batch)
-
-    if dev.type == "cuda":
-        torch.cuda.reset_peak_memory_stats(dev)
-    sync(dev)
-    t0 = time.perf_counter()
-    for _ in range(measure_steps):
-        trainer.train_step(batch)
-    sync(dev)
-    elapsed = time.perf_counter() - t0
-
-    step_s = elapsed / measure_steps
-    peak_mb = (torch.cuda.max_memory_allocated(dev) / 2**20) if dev.type == "cuda" else None
-    estimates = {str(s): (s * step_s) / 3600.0 for s in step_budgets}
-    return {
-        "config": normalize_config(str(resolved)),
-        "dataset": trainer.dataset,
-        "device": device_key(dev, trainer.num_gpus),
-        "batch_size": trainer.batch_size,
-        "precision": trainer.precision,
-        "params_m": sum(p.numel() for p in trainer.unet.parameters()) / 1e6,
-        "warmup_steps": warmup_steps,
-        "measured_steps": measure_steps,
-        "step_time_ms": step_s * 1000.0,
-        "throughput_img_s": trainer.batch_size / step_s,
-        "peak_memory_mb": peak_mb,
-        "estimated_hours_by_steps": estimates,
-    }
-
-
 def write_ddpm_speed_spec(
     dataset: str,
     selected_config: str = "base",
