@@ -16,9 +16,7 @@ datasets/raw/
 *.pkl
 *.npy
 
-# Model Checkpoints & Large weights (Không commit file trọng số)
-outputs/checkpoints/
-*.pt
+#Large weights (Không commit file trọng số)
 *.pth
 *.ckpt
 *.onnx
