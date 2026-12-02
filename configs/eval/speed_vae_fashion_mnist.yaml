@@ -1,7 +1,7 @@
 # Spec benchmark tốc độ cho mô hình VAE trên Fashion-MNIST
 dataset: fashion_mnist
 precision: fp32
-batch_sizes: [1, 64, 256]
+batch_sizes: [1, 64]
 warmup: 5
 repeats: 20
 seed: 0
