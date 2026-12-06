@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 from importlib.metadata import version as pkg_version
 import json
+import math
 import sys
 import tempfile
 import time
@@ -468,9 +469,9 @@ def main() -> None:
         "precision": trainer.precision,
         "loss_type": trainer.loss_type,
         "beta": trainer.beta,
-        "final_loss": round(loss_history[-1]["loss"], 6) if loss_history else None,
-        "final_recon_loss": round(loss_history[-1]["recon_loss"], 6) if loss_history else None,
-        "final_kl_loss": round(loss_history[-1]["kl_loss"], 6) if loss_history else None,
+        "final_loss": round(loss_history[-1]["loss"], 6) if (loss_history and math.isfinite(loss_history[-1]["loss"])) else None,
+        "final_recon_loss": round(loss_history[-1]["recon_loss"], 6) if (loss_history and math.isfinite(loss_history[-1]["recon_loss"])) else None,
+        "final_kl_loss": round(loss_history[-1]["kl_loss"], 6) if (loss_history and math.isfinite(loss_history[-1]["kl_loss"])) else None,
         "wall_clock_hours": round(total_wall_hours, 6),
         "hardware": hardware_list,
         "eval_config": normalize_config(args.eval_config),

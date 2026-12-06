@@ -42,12 +42,6 @@ Thời gian - RTX 4050: giờ train trên mọi phần cứng được quy đổ
 
 ![celeba_nearest_neighbor](celeba_nearest_neighbor.png)
 
-### Các config đã thử
-
-| Mô hình | Run | Giai đoạn | KID_val ×10³ | Thời gian - RTX 4050 (giờ) | Config |
-|---|---|---|---|---|---|
-| VAE | vae_celeba_tun_beta05 | tuning | 869.54 | 0.20 | configs/vae/celeba/beta05.yaml |
-
 ## cifar10
 
 ### Chất lượng
@@ -88,12 +82,6 @@ Thời gian - RTX 4050: giờ train trên mọi phần cứng được quy đổ
 
 ![cifar10_nearest_neighbor](cifar10_nearest_neighbor.png)
 
-### Các config đã thử
-
-| Mô hình | Run | Giai đoạn | KID_val ×10³ | Thời gian - RTX 4050 (giờ) | Config |
-|---|---|---|---|---|---|
-| VAE | vae_cifar10_tun_beta05 | tuning | 393.67 | 0.03 | configs/vae/cifar10/beta05.yaml |
-
 ## fashion_mnist
 
 ### Chất lượng
@@ -105,6 +93,14 @@ Thời gian - RTX 4050: giờ train trên mọi phần cứng được quy đổ
 In đậm: giá trị tốt nhất. Với các cột có ± std, những mô hình chênh giá trị tốt nhất dưới 2 × std được coi là ngang nhau. LPIPS div. không in đậm: giá trị càng gần LPIPS của ảnh thật càng tốt.
 
 Mức tham chiếu thật-với-thật: fid_floor = 2.911, lpips_real = 0.136, fid_custom_floor = 0.346.
+
+### Chất lượng theo đặc trưng riêng CNN (Fashion-MNIST 128-d)
+
+| Mô hình | Run | FID_CNN_train-50k | FID_CNN_train-10k | FID_CNN_test-10k |
+|---|---|---|---|---|
+| VAE | vae_fashion_mnist_full | 124.16 | 124.85 | 123.80 ± 1.50 |
+
+FID sàn trên CNN riêng (`fid_custom_floor`): 0.346. Bộ trích đặc trưng: `Conv2d(1->32,3x3)+ReLU+MaxPool2d(2) -> Conv2d(32->64,3x3)+ReLU+MaxPool2d(2) -> Linear(4096->128)+ReLU [penultimate 128-d] -> Dropout(0.5) -> Linear(128->10)` (Test accuracy = 90.90%).
 
 ### Chi phí
 
@@ -133,12 +129,6 @@ Thời gian - RTX 4050: giờ train trên mọi phần cứng được quy đổ
 ### Nearest-neighbor
 
 ![fashion_mnist_nearest_neighbor](fashion_mnist_nearest_neighbor.png)
-
-### Các config đã thử
-
-| Mô hình | Run | Giai đoạn | KID_val ×10³ | Thời gian - RTX 4050 (giờ) | Config |
-|---|---|---|---|---|---|
-| VAE | vae_fashion_mnist_tun_beta05 | tuning | 83.85 | 0.02 | configs/vae/fashion_mnist/beta05.yaml |
 
 ## Kiểm tra
 
