@@ -25,7 +25,7 @@ if str(ROOT) not in sys.path:
 
 from configs.common import reference_split_dir
 from evaluation.interpolation import render_vae_interpolation_grid
-from models.interface import load_model
+from src.interface import load_model
 from scripts.render_samples import figure_dir
 
 

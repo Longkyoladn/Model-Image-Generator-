@@ -17,7 +17,7 @@ Các bước:
      1. Spec            khóa bắt buộc của file YAML.
      2. Interface       load_model, tên module, sample() đúng shape/dtype/[0, 1]/device/seed.
      3. Mô hình sai     chạy kiểm tra bước 2 và Trainer trên các biến thể lỗi của
-                        models/dummy.py (DEFECTS, TRAINER_DEFECTS); mỗi lỗi phải bị bắt.
+                        src/models/dummy.py (DEFECTS, TRAINER_DEFECTS); mỗi lỗi phải bị bắt.
      4. Tốc độ          evaluation/speed.py và cấu trúc file kind = "speed".
      5. MACs/FLOPs      evaluation/flops.py và cấu trúc file kind = "compute".
      6. Hiệu chuẩn      build_trainer, evaluation/calibrate.py, file kind = "calibration",
@@ -70,7 +70,7 @@ from PIL import Image  # noqa: E402
 from evaluation.calibrate import calibrate  # noqa: E402
 from configs.common import ROOT, normalize_config  # noqa: E402
 from evaluation.speed import run_benchmark  # noqa: E402
-from models.dummy import (  # noqa: E402
+from src.models.dummy import (  # noqa: E402
     DATASET_SHAPES,
     DEFECTS,
     TRAINER_DEFECTS,
@@ -80,7 +80,7 @@ from models.dummy import (  # noqa: E402
     dummy_real_baseline,
     save_dummy_checkpoint,
 )
-from models.interface import (  # noqa: E402
+from src.interface import (  # noqa: E402
     SAMPLING_ROLE,
     TRAIN_ROLES,
     GenerativeModel,
@@ -95,7 +95,7 @@ from scripts.render_samples import figure_dir, save_grid  # noqa: E402
 
 DEFAULT_SPEC = ROOT / "configs" / "eval" / "speed_example.yaml"
 FID_CONFIG = ROOT / "configs" / "eval" / "fid.yaml"
-DUMMY = "models.dummy"
+DUMMY = "src.models.dummy"
 REF = torch.cuda.get_device_name() if torch.cuda.is_available() else "cpu"
 
 MODELS = tuple(TRAIN_ROLES)
@@ -596,7 +596,7 @@ def step_interface(ctx: Ctx) -> None:
 
 
 def step_defects(ctx: Ctx) -> None:
-    """Bộ kiểm tra phải bắt được từng lỗi cài sẵn trong models/dummy.py.
+    """Bộ kiểm tra phải bắt được từng lỗi cài sẵn trong src/models/dummy.py.
 
     Bước này luôn chạy (kể cả với spec mô hình thật): nếu một assert bị viết lỏng,
     lỗi tương ứng của mô hình thật cũng sẽ lọt qua bước 2.
@@ -778,7 +778,7 @@ def step_quality(ctx: Ctx) -> None:
         funcs = [n for n, f in inspect.getmembers(__import__(mod, fromlist=["_"]), inspect.isfunction)
                  if not n.startswith("_")]
         if not funcs:
-            ctx.skipped.append(f"{mod.replace('.', '/')}.py chưa cài — dùng metric giả trong models/dummy.py để thử schema")
+            ctx.skipped.append(f"{mod.replace('.', '/')}.py chưa cài — dùng metric giả trong src/models/dummy.py để thử schema")
 
     # 7b. configs/eval/fid.yaml đúng cấu hình mục 2.6.
     num_gen = None

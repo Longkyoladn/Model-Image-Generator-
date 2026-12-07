@@ -23,7 +23,7 @@ import torch
 from torch import nn
 from torch.utils.data import DataLoader
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
@@ -270,9 +270,9 @@ def build_dataloaders(
     seed: int = 42,
 ) -> tuple[DataLoader, DataLoader, DataLoader]:
     """Tạo DataLoader train/val/test đúng chuẩn split phân tầng chung của dự án (50k/10k/10k)."""
-    ds_cfg = "configs/datasets/fashion_mnist.yaml"
+    ds_cfg = "configs/datasets_config/fashion_mnist.yaml"
     if not (ROOT / ds_cfg).is_file():
-        ds_cfg = "configs/datasets_config/fashion_mnist.yaml"
+        ds_cfg = "configs/datasets/fashion_mnist.yaml"
     cfg = load_yaml_config(ds_cfg)
     if root_dir is not None:
         cfg.setdefault("datasets_config", {})["raw_dir"] = str(root_dir)

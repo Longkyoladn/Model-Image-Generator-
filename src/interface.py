@@ -1,11 +1,11 @@
 """Interface chung cho VAE, DCGAN và DDPM.
 
-Mỗi package mô hình (`models/vae`, `models/gan`, `models/ddpm`) phải cung cấp:
+Mỗi package mô hình (`src/models/vae`, `src/models/gan`, `src/models/ddpm`) phải cung cấp:
 
     def load_model(checkpoint: str, device: str) -> GenerativeModel
 
 Code đánh giá (speed, FID, interpolation, notebook benchmark) chỉ gọi qua
-`models.interface.load_model(...)` và các method của `GenerativeModel`, nên
+`src.interface.load_model(...)` và các method của `GenerativeModel`, nên
 không cần biết chi tiết bên trong từng mô hình.
 """
 
@@ -19,9 +19,9 @@ from torch import nn
 
 # Tên mô hình trong metadata -> module chứa hàm load_model.
 MODEL_MODULES = {
-    "vae": "models.vae",
-    "dcgan": "models.gan",
-    "ddpm": "models.ddpm",
+    "vae": "src.models.vae",
+    "dcgan": "src.models.gan",
+    "ddpm": "src.models.ddpm",
 }
 
 

@@ -1,4 +1,4 @@
-"""Package VAE cung cấp load_model và build_trainer theo giao thức models/interface.py."""
+"""Package VAE cung cấp load_model và build_trainer theo giao thức src/interface.py."""
 
 from __future__ import annotations
 
@@ -6,9 +6,9 @@ from pathlib import Path
 import yaml
 import torch
 
-from models.interface import GenerativeModel, Trainer
-from models.vae.model import VAE, Decoder, Encoder
-from models.vae.trainer import VAETrainer
+from src.interface import GenerativeModel, Trainer
+from src.models.vae.model import VAE, Decoder, Encoder
+from src.models.vae.trainer import VAETrainer
 
 __all__ = ["VAE", "Encoder", "Decoder", "VAETrainer", "load_model", "build_trainer"]
 
@@ -107,7 +107,8 @@ def build_trainer(config: str, device: str | torch.device = "cpu") -> Trainer:
     # Đọc từ file YAML
     cfg_path = Path(config)
     if not cfg_path.is_file():
-        cfg_path = Path(__file__).resolve().parents[2] / config
+        # Thử tìm theo gốc repo
+        cfg_path = Path(__file__).resolve().parents[3] / config
     if not cfg_path.is_file():
         raise FileNotFoundError(f"Không tìm thấy file cấu hình VAE: {config}")
 

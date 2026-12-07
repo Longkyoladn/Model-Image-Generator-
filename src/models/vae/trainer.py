@@ -1,6 +1,6 @@
 """Trainer cho mô hình VAE phục vụ đo hiệu chuẩn phần cứng và huấn luyện.
 
-Kế thừa Trainer từ models/interface.py:
+Kế thừa Trainer từ src/interface.py:
 - batch_size, image_shape, precision, num_gpus
 - train_step(images: torch.Tensor) -> None
 """
@@ -10,9 +10,9 @@ from __future__ import annotations
 import torch
 from torch import device, optim
 
-from models.interface import Trainer
-from models.vae.losses import vae_loss
-from models.vae.model import VAE
+from src.interface import Trainer
+from src.models.vae.losses import vae_loss
+from src.models.vae.model import VAE
 
 
 class VAETrainer(Trainer):

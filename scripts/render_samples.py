@@ -25,7 +25,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # gốc repo, xem configs/common.py
 
-from models.interface import check_contract, load_model  # noqa: E402
+from src.interface import check_contract, load_model  # noqa: E402
 
 FIGURE_NAMES = ("samples", "interpolation", "nearest_neighbor")
 

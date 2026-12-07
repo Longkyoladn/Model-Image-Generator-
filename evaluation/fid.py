@@ -371,7 +371,7 @@ def _load_or_compute_fmnist_cnn_features(
     batch_size: int = 100,
 ) -> np.ndarray:
     """Trích xuất (hoặc đọc từ cache) đặc trưng 128-d của FashionMNISTCNN cho tập ảnh tham chiếu."""
-    from models.classifiers.fashion_mnist_cnn import extract_features_for_folder
+    from src.fashion_mnist_cnn import extract_features_for_folder
 
     file_entries = [(f.name, f.stat().st_size) for f in png_files]
     files_digest = hashlib.sha256(
@@ -423,13 +423,13 @@ def calculate_fashion_mnist_custom_fid(
     seed: int = 42,
 ) -> tuple[dict[str, float], float, dict]:
     """Tính FID đặc trưng riêng (128-d FashionMNISTCNN) cho Fashion-MNIST theo mục 2.6 & 3.2."""
-    from models.classifiers.fashion_mnist_cnn import ARCHITECTURE_DESC, extract_features_for_folder, load_checkpoint
+    from src.fashion_mnist_cnn import ARCHITECTURE_DESC, extract_features_for_folder, load_checkpoint
 
     ckpt_p = Path(cnn_ckpt_path)
     if not ckpt_p.is_file():
         raise FileNotFoundError(
             f"Không tìm thấy checkpoint FashionMNISTCNN tại '{ckpt_p}'. "
-            "Chạy `python models/classifiers/fashion_mnist_cnn.py` trước."
+            "Chạy `python src/fashion_mnist_cnn.py` trước."
         )
 
     cnn_model, payload = load_checkpoint(ckpt_p, device=device)

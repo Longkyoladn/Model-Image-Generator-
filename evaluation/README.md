@@ -100,7 +100,7 @@ python evaluation/run_quality.py \
 Trước khi chạy `run_quality.py --dataset fashion_mnist`, đảm bảo đã huấn luyện bộ phân loại CNN 10 lớp trên đúng split chuẩn `50k/10k/10k` (`datasets/splits/fashion_mnist_split.json`):
 
 ```bash
-python models/classifiers/fashion_mnist_cnn.py --epochs 10 --device cuda
+python src/fashion_mnist_cnn.py --epochs 10 --device cuda
 ```
 
 Lệnh trên lưu:
@@ -124,7 +124,7 @@ Lệnh trên lưu:
 - **Cho DCGAN** (có thể gọi trực tiếp hàm dùng chung `render_prior_interpolation_grid` trong `evaluation/interpolation.py`):
   ```python
   from evaluation.interpolation import render_prior_interpolation_grid
-  from models.interface import load_model
+  from src.interface import load_model
   from scripts.render_samples import figure_dir
 
   model = load_model("dcgan", "outputs/checkpoints/cifar10/dcgan/base/best.pt", device="cuda")

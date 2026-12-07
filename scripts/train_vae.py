@@ -35,8 +35,8 @@ from configs.common import git_commit, normalize_config, reference_split_dir, sy
 from datasets.preprocessing.builder import build_dataloader
 from evaluation.calibrate import device_key
 from evaluation.fid import calculate_kid_tuning, load_config, write_json
-from models.interface import load_trainer
 from scripts.render_samples import figure_dir, save_grid
+from src.interface import load_trainer
 
 
 def _save_tensor_pngs(images: torch.Tensor, out_dir: Path, start_idx: int) -> None:
@@ -133,9 +133,9 @@ def _resolve_val_ref_dir(val_ref_arg: str | None, dataset: str, stage: str, no_v
 
 def _build_stage_dataloader(dataset: str, batch_size: int, stage: str, overfit_samples: int) -> DataLoader:
     """Tạo DataLoader cho stage tương ứng (overfit cắt tập nhỏ cố định 64-512 ảnh)."""
-    ds_cfg_path = f"configs/datasets/{dataset}.yaml"
+    ds_cfg_path = f"configs/datasets_config/{dataset}.yaml"
     if not (ROOT / ds_cfg_path).is_file():
-        ds_cfg_path = f"configs/datasets_config/{dataset}.yaml"
+        ds_cfg_path = f"configs/datasets/{dataset}.yaml"
     full_loader, train_ds = build_dataloader(ds_cfg_path, split="train", batch_size=batch_size)
     if len(train_ds) == 0:
         raise RuntimeError(f"Tập dữ liệu '{dataset}' (split='train') rỗng.")

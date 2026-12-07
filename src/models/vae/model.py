@@ -1,6 +1,6 @@
 """Kiến trúc mạng tích chập Variational Autoencoder (Convolutional VAE).
 
-Tuân thủ nghiêm ngặt GenerativeModel từ models/interface.py:
+Tuân thủ nghiêm ngặt GenerativeModel từ src/interface.py:
 - name = "vae"
 - image_shape = (C, H, W)
 - sample(n, seed) trả về tensor float (n, C, H, W) trong [0, 1] trên device của mô hình
@@ -14,7 +14,7 @@ from __future__ import annotations
 import torch
 from torch import nn
 
-from models.interface import GenerativeModel
+from src.interface import GenerativeModel
 
 
 class Encoder(nn.Module):
