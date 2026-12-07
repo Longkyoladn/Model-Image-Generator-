@@ -1,2 +1,2 @@
 model,run_name,params_m,params_train_m,gmacs_per_image,gflops_per_image,train_flops,train_hours,gpu_hours_t4,hardware,train_steps,latency_ms,throughput_img_s,throughput_batch,peak_memory_mb,checkpoint_mb
-VAE,vae_celeba_full,1.743011,4.531779,0.027901952,0.055803904,2776256426803200,0.684855,0.684855,NVIDIA GeForce RTX 4050 Laptop GPU (0.68 h),127150,1.635410002199933,17742.194768255977,64,31.83877944946289,17.308527946472168
+VAE,vae_celeba_full,1.743011,4.531779,0.027901952,0.055803904,2776256426803200,0.684855,0.6071303198624948,NVIDIA GeForce RTX 4050 Laptop GPU (0.68 h),127150,0.9137061999979323,9387.876907953607,64,27.71329116821289,17.308527946472168

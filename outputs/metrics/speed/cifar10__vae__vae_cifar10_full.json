@@ -6,7 +6,7 @@
   "label": "",
   "checkpoint": "best.pt",
   "checkpoint_mb": 4.288710594177246,
-  "load_time_s": 0.26288719999138266,
+  "load_time_s": 0.21647565399996438,
   "model_shared": false,
   "sample_kwargs": {},
   "forward_passes_per_image": 1,
@@ -23,36 +23,36 @@
   "seed": 0,
   "env": {
     "device": "cuda",
-    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
-    "torch": "2.11.0+cu128",
-    "cuda": "12.8",
-    "cudnn": 91900,
+    "gpu": "Tesla T4",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "cudnn": 92801,
     "cudnn_benchmark": false,
-    "python": "3.12.10",
-    "platform": "Windows-11-10.0.26300-SP0",
-    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel"
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu": "x86_64"
   },
-  "commit": "fc2936f88515a3d09ec55ccf31fc0891bd6ed6e5",
+  "commit": "0aa505511aa67e1d8556456ad5f59486ad46095b",
   "results": [
     {
       "batch_size": 1,
       "oom": false,
       "n_repeats": 20,
-      "time_per_batch_s_mean": 0.0014103899942710997,
-      "time_per_batch_s_std": 0.0005523530912469571,
-      "time_per_image_ms": 1.4103899942710996,
-      "throughput_img_s": 709.0237480852292,
+      "time_per_batch_s_mean": 0.0007676054499910379,
+      "time_per_batch_s_std": 5.8812963527950675e-05,
+      "time_per_image_ms": 0.7676054499910379,
+      "throughput_img_s": 1302.7526055367057,
       "peak_memory_mb": 1.7269554138183594
     },
     {
       "batch_size": 64,
       "oom": false,
       "n_repeats": 20,
-      "time_per_batch_s_mean": 0.0012210650078486652,
-      "time_per_batch_s_std": 0.0001578468690976042,
-      "time_per_image_ms": 0.019079140747635392,
-      "throughput_img_s": 52413.261856351506,
-      "peak_memory_mb": 8.45351791381836
+      "time_per_batch_s_mean": 0.0011964443499977051,
+      "time_per_batch_s_std": 7.331975971404143e-05,
+      "time_per_image_ms": 0.018694442968714142,
+      "throughput_img_s": 53491.83186006333,
+      "peak_memory_mb": 7.171779632568359
     }
   ]
 }

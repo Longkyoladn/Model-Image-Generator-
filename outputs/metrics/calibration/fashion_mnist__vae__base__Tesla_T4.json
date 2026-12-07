@@ -1,0 +1,22 @@
+{
+  "kind": "calibration",
+  "model": "vae",
+  "config": "configs/vae/fashion_mnist/base.yaml",
+  "device": "Tesla T4",
+  "num_gpus": 1,
+  "batch_size": 64,
+  "precision": "fp32",
+  "warmup_steps": 20,
+  "measured_steps": 200,
+  "elapsed_s": 1.0352512530000126,
+  "step_time_ms": 5.176256265000063,
+  "throughput_img_s": 12364.148280823036,
+  "env": {
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "cudnn_benchmark": false,
+    "python": "3.13.16"
+  },
+  "commit": "0aa505511aa67e1d8556456ad5f59486ad46095b",
+  "dataset": "fashion_mnist"
+}

@@ -16,11 +16,11 @@ Mức tham chiếu thật-với-thật: fid_floor = 2.078, lpips_real = 0.260.
 
 ### Chi phí
 
-| Mô hình | Run | Tham số sinh (M) | Tham số train (M) | GMACs/ảnh | GFLOPs/ảnh | Train FLOPs | Giờ train thực tế | Thời gian - RTX 4050 (giờ) | Phần cứng train | Train step | Latency (ms, batch 1) | Throughput (ảnh/s) | ở batch | Peak mem (MB) | Checkpoint (MB) |
+| Mô hình | Run | Tham số sinh (M) | Tham số train (M) | GMACs/ảnh | GFLOPs/ảnh | Train FLOPs | Giờ train thực tế | Thời gian - T4 (giờ) | Phần cứng train | Train step | Latency (ms, batch 1) | Throughput (ảnh/s) | ở batch | Peak mem (MB) | Checkpoint (MB) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| VAE | vae_celeba_full | 1.74 | 4.53 | 0.028 | 0.056 | 2.78e+15 | 0.68 | 0.68 | NVIDIA GeForce RTX 4050 Laptop GPU (0.68 h) | 127,150 | 1.635 | 17,742.2 | 64 | 32 | 17.3 |
+| VAE | vae_celeba_full | 1.74 | 4.53 | 0.028 | 0.056 | 2.78e+15 | 0.68 | 0.61 | NVIDIA GeForce RTX 4050 Laptop GPU (0.68 h) | 127,150 | 0.914 | 9,387.9 | 64 | 28 | 17.3 |
 
-Thời gian - RTX 4050: giờ train trên mọi phần cứng được quy đổi về RTX 4050 theo hệ số k_h = throughput_h / throughput_RTX 4050 từ file calibration (mục 2.5). Tốc độ sinh đo trên NVIDIA GeForce RTX 4050 Laptop GPU, fp32, PyTorch 2.11.0+cu128. MACs đo bằng fvcore 0.1.5.post20221221, batch 1; FLOPs = 2 × MACs.
+Thời gian - T4: giờ train trên mọi phần cứng được quy đổi về T4 theo hệ số k_h = throughput_h / throughput_T4 từ file calibration (mục 2.5). Tốc độ sinh đo trên Tesla T4, fp32, PyTorch 2.14.1+cu130. MACs đo bằng fvcore 0.1.5.post20221221, batch 1; FLOPs = 2 × MACs.
 
 ### Chất lượng theo chi phí train
 
@@ -56,11 +56,11 @@ Mức tham chiếu thật-với-thật: fid_floor = 5.304, lpips_real = 0.220.
 
 ### Chi phí
 
-| Mô hình | Run | Tham số sinh (M) | Tham số train (M) | GMACs/ảnh | GFLOPs/ảnh | Train FLOPs | Giờ train thực tế | Thời gian - RTX 4050 (giờ) | Phần cứng train | Train step | Latency (ms, batch 1) | Throughput (ảnh/s) | ở batch | Peak mem (MB) | Checkpoint (MB) |
+| Mô hình | Run | Tham số sinh (M) | Tham số train (M) | GMACs/ảnh | GFLOPs/ảnh | Train FLOPs | Giờ train thực tế | Thời gian - T4 (giờ) | Phần cứng train | Train step | Latency (ms, batch 1) | Throughput (ảnh/s) | ở batch | Peak mem (MB) | Checkpoint (MB) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| VAE | vae_cifar10_full | 0.43 | 1.12 | 0.005 | 0.010 | 1.35e+14 | 0.07 | 0.07 | NVIDIA GeForce RTX 4050 Laptop GPU (0.07 h) | 35,150 | 1.410 | 52,413.3 | 64 | 8 | 4.3 |
+| VAE | vae_cifar10_full | 0.43 | 1.12 | 0.005 | 0.010 | 1.35e+14 | 0.07 | 0.06 | NVIDIA GeForce RTX 4050 Laptop GPU (0.07 h) | 35,150 | 0.768 | 53,491.8 | 64 | 7 | 4.3 |
 
-Thời gian - RTX 4050: giờ train trên mọi phần cứng được quy đổi về RTX 4050 theo hệ số k_h = throughput_h / throughput_RTX 4050 từ file calibration (mục 2.5). Tốc độ sinh đo trên NVIDIA GeForce RTX 4050 Laptop GPU, fp32, PyTorch 2.11.0+cu128. MACs đo bằng fvcore 0.1.5.post20221221, batch 1; FLOPs = 2 × MACs.
+Thời gian - T4: giờ train trên mọi phần cứng được quy đổi về T4 theo hệ số k_h = throughput_h / throughput_T4 từ file calibration (mục 2.5). Tốc độ sinh đo trên Tesla T4, fp32, PyTorch 2.14.1+cu130. MACs đo bằng fvcore 0.1.5.post20221221, batch 1; FLOPs = 2 × MACs.
 
 ### Chất lượng theo chi phí train
 
@@ -104,11 +104,11 @@ FID sàn trên CNN riêng (`fid_custom_floor`): 0.346. Bộ trích đặc trưng
 
 ### Chi phí
 
-| Mô hình | Run | Tham số sinh (M) | Tham số train (M) | GMACs/ảnh | GFLOPs/ảnh | Train FLOPs | Giờ train thực tế | Thời gian - RTX 4050 (giờ) | Phần cứng train | Train step | Latency (ms, batch 1) | Throughput (ảnh/s) | ở batch | Peak mem (MB) | Checkpoint (MB) |
+| Mô hình | Run | Tham số sinh (M) | Tham số train (M) | GMACs/ảnh | GFLOPs/ảnh | Train FLOPs | Giờ train thực tế | Thời gian - T4 (giờ) | Phần cứng train | Train step | Latency (ms, batch 1) | Throughput (ảnh/s) | ở batch | Peak mem (MB) | Checkpoint (MB) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| VAE | vae_fashion_mnist_full | 0.30 | 0.73 | 0.004 | 0.009 | 1.36e+14 | 0.08 | 0.08 | NVIDIA GeForce RTX 4050 Laptop GPU (0.08 h) | 39,050 | 1.770 | 44,183.2 | 64 | 8 | 2.8 |
+| VAE | vae_fashion_mnist_full | 0.30 | 0.73 | 0.004 | 0.009 | 1.36e+14 | 0.08 | 0.06 | NVIDIA GeForce RTX 4050 Laptop GPU (0.08 h) | 39,050 | 0.799 | 51,450.9 | 64 | 7 | 2.8 |
 
-Thời gian - RTX 4050: giờ train trên mọi phần cứng được quy đổi về RTX 4050 theo hệ số k_h = throughput_h / throughput_RTX 4050 từ file calibration (mục 2.5). Tốc độ sinh đo trên NVIDIA GeForce RTX 4050 Laptop GPU, fp32, PyTorch 2.11.0+cu128. MACs đo bằng fvcore 0.1.5.post20221221, batch 1; FLOPs = 2 × MACs.
+Thời gian - T4: giờ train trên mọi phần cứng được quy đổi về T4 theo hệ số k_h = throughput_h / throughput_T4 từ file calibration (mục 2.5). Tốc độ sinh đo trên Tesla T4, fp32, PyTorch 2.14.1+cu130. MACs đo bằng fvcore 0.1.5.post20221221, batch 1; FLOPs = 2 × MACs.
 
 ### Chất lượng theo chi phí train
 
