@@ -59,6 +59,55 @@ def quality_section(dataset: str, rows: list[ResultRow], real_baseline: dict | N
         parts.append(f"Mức tham chiếu thật-với-thật: {text}.")
     if values:
         write_csv(out_dir / f"{dataset}_quality.csv", ["model", "run_name"] + list(values[0].keys()), raw)
+    parts += custom_fmnist_section(dataset, rows, real_baseline, out_dir)
+    return parts
+
+
+def custom_fmnist_section(dataset: str, rows: list[ResultRow], real_baseline: dict | None, out_dir: Path) -> list[str]:
+    """Bảng bổ sung FID trên đặc trưng riêng 128-d của FashionMNISTCNN (mục 2.6 TASK_ASSIGNMENT.md)."""
+    if dataset != "fashion_mnist":
+        return []
+    scored = [r for r in rows if r.metrics.get("fid_custom_train_50k") is not None]
+    if not scored:
+        return []
+    header = ["Mô hình", "Run", "FID_CNN_train-50k", "FID_CNN_train-10k", "FID_CNN_test-10k"]
+    body, raw = [], []
+    extractor_meta = None
+    for row in scored:
+        m = row.metrics
+        if extractor_meta is None and row.quality:
+            extractor_meta = row.quality.get("custom_extractor")
+        t50 = m.get("fid_custom_train_50k")
+        t10 = m.get("fid_custom_train_10k")
+        te_mean = m.get("fid_custom_test_10k_mean")
+        te_std = m.get("fid_custom_test_10k_std")
+        body.append([
+            row.name,
+            row.run_name or "",
+            format_value(t50, 2),
+            format_value(t10, 2),
+            value_with_std(te_mean, te_std, 2),
+        ])
+        raw.append([row.name, row.run_name or "", t50, t10, te_mean, te_std])
+    write_csv(
+        out_dir / "fashion_mnist_custom_fid.csv",
+        ["model", "run_name", "fid_custom_train_50k", "fid_custom_train_10k", "fid_custom_test_10k_mean", "fid_custom_test_10k_std"],
+        raw,
+    )
+    parts = ["### Chất lượng theo đặc trưng riêng CNN (Fashion-MNIST 128-d)", markdown_table(header, body)]
+    notes = []
+    if real_baseline and (real_baseline.get("metrics") or {}).get("fid_custom_floor") is not None:
+        floor_v = real_baseline["metrics"]["fid_custom_floor"]
+        notes.append(f"FID sàn trên CNN riêng (`fid_custom_floor`): {format_value(floor_v, 3)}.")
+    if extractor_meta is None and real_baseline:
+        extractor_meta = real_baseline.get("custom_extractor")
+    if extractor_meta:
+        acc = extractor_meta.get("test_acc")
+        acc_txt = f"{acc * 100:.2f}%" if isinstance(acc, (int, float)) else "—"
+        arch = extractor_meta.get("architecture", "FashionMNISTCNN 128-d")
+        notes.append(f"Bộ trích đặc trưng: `{arch}` (Test accuracy = {acc_txt}).")
+    if notes:
+        parts.append(" ".join(notes))
     return parts
 
 
