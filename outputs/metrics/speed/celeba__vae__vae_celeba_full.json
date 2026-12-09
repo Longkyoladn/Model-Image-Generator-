@@ -1,0 +1,58 @@
+{
+  "kind": "speed",
+  "model": "vae",
+  "dataset": "celeba",
+  "run_name": "vae_celeba_full",
+  "label": "",
+  "checkpoint": "best.pt",
+  "checkpoint_mb": 17.308527946472168,
+  "load_time_s": 0.2544165999861434,
+  "model_shared": false,
+  "sample_kwargs": {},
+  "forward_passes_per_image": 1,
+  "image_shape": [
+    3,
+    64,
+    64
+  ],
+  "params_m": 1.743011,
+  "precision": "fp32",
+  "warmup": 5,
+  "repeats_requested": 20,
+  "complete": true,
+  "seed": 0,
+  "env": {
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "cudnn": 91900,
+    "cudnn_benchmark": false,
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel"
+  },
+  "commit": "fc2936f88515a3d09ec55ccf31fc0891bd6ed6e5",
+  "results": [
+    {
+      "batch_size": 1,
+      "oom": false,
+      "n_repeats": 20,
+      "time_per_batch_s_mean": 0.0016354100021999328,
+      "time_per_batch_s_std": 0.00026226392958399403,
+      "time_per_image_ms": 1.635410002199933,
+      "throughput_img_s": 611.4674599365375,
+      "peak_memory_mb": 6.979892730712891
+    },
+    {
+      "batch_size": 64,
+      "oom": false,
+      "n_repeats": 20,
+      "time_per_batch_s_mean": 0.0036072200105991214,
+      "time_per_batch_s_std": 0.0002500754627503922,
+      "time_per_image_ms": 0.05636281266561127,
+      "throughput_img_s": 17742.194768255977,
+      "peak_memory_mb": 31.83877944946289
+    }
+  ]
+}

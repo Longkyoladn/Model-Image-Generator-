@@ -1,0 +1,2 @@
+model,run_name,fid_custom_train_50k,fid_custom_train_10k,fid_custom_test_10k_mean,fid_custom_test_10k_std
+VAE,vae_fashion_mnist_full,124.15921890716538,124.8549260856073,123.7954554445281,1.504328849099357

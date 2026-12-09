@@ -20,15 +20,24 @@ datasets/raw/
 *.pth
 *.ckpt
 *.onnx
+outputs/checkpoints/**/checkpoint_ep*.pt
+outputs/checkpoints/**/last.pt
+!outputs/checkpoints/*/*/vae_*_full/best.pt
+!outputs/checkpoints/fashion_mnist_cnn.pt
 
 # Reference real images for evaluation (Mục 2.6 / 3.1)
 outputs/reference/
 data/reference/
 datasets/reference/
 
-# Generated samples from experimental runs (ngoại trừ ảnh báo cáo nhỏ trong outputs/data_analysis/)
-outputs/samples/**/images/
-outputs/samples/**/*.png
+# Generated samples from experimental runs (Tuyệt đối không commit theo Mục 5)
+outputs/samples/*
+!outputs/samples/.gitkeep
+
+# Evaluation caches & temporary smoke outputs (Tuyệt đối không commit theo Mục 5)
+outputs/cache/
+smoke_out/
+nul
 
 # Metrics & Logs lớn
 outputs/metrics/**/*.log
@@ -44,7 +53,12 @@ credentials.json
 .ipynb_checkpoints/
 */.ipynb_checkpoints/*
 
-# OS specific files
+# OS & IDE specific files (tránh commit đường dẫn cá nhân theo Mục 5)
+.vscode/
+models/vae/README.md
+src/models/vae/README.md
 .DS_Store
 Thumbs.db
 
+tests/test_ddpm_interpolation.py
+.opencode
