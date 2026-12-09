@@ -1,0 +1,63 @@
+# Selected baseline DDPM cho CIFAR-10 (theo BASE-ONLY CONFIG PROTOCOL)
+# Không thực hiện hyperparameter search 4 config; báo cáo ghi tên là "selected baseline".
+dataset:
+  name: cifar10
+  image_shape: [3, 32, 32]
+  dataset_config: configs/datasets_config/cifar10.yaml
+
+model:
+  name: ddpm
+  in_channels: 3
+  out_channels: 3
+  image_size: 32
+  base_channels: 64
+  channel_mult: [1, 2, 2, 4]
+  num_res_blocks: 2
+  attention_resolutions: [16]
+  dropout: 0.1
+
+diffusion:
+  timesteps: 1000
+  noise_schedule: linear
+  beta_start: 0.0001
+  beta_end: 0.02
+  cosine_s: 0.008
+  prediction_type: epsilon
+
+training:
+  optimizer: adam
+  learning_rate: 0.0002
+  betas: [0.9, 0.999]
+  weight_decay: 0.0
+  ema_decay: 0.9999
+  grad_clip: 1.0
+  batch_size: 64
+  precision: fp16
+  seed: 42
+  num_workers: 2
+  overfit_steps: 1000         # Giai đoạn 0: 500–1.000 step trên 256 ảnh train cố định (seed 42)
+  pilot_steps: 5000           # Giai đoạn pilot: 3.000–5.000 step từ đầu + 1.000 ảnh DDIM50 sanity-check
+  full_steps: 150000          # Giai đoạn full: starting target 120k–150k step (ước lượng từ thời gian pilot)
+  log_every: 100
+  save_every: 10000
+  sample_every: 10000
+  eval_every: 25000
+
+sampling:
+  sampler: ddim
+  steps: 100
+  eta: 0.0
+  pilot_sampler: ddim
+  pilot_steps: 50
+  pilot_num_samples: 1000
+  kid_curve_num_samples: 5000
+  final_num_samples: 50000
+  secondary_sampler: ddpm
+  secondary_steps: 500
+  secondary_num_samples: 10000
+
+experiment:
+  name: base
+  role: selected baseline
+  changed_hyperparameter: null
+  baseline_config: null

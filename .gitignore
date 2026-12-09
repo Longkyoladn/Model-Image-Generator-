@@ -16,8 +16,7 @@ datasets/raw/
 *.pkl
 *.npy
 
-# Model Checkpoints & Large weights (Chỉ cho phép best.pt chính thức và fashion_mnist_cnn.pt)
-*.pt
+#Large weights (Không commit file trọng số)
 *.pth
 *.ckpt
 *.onnx
@@ -61,3 +60,5 @@ src/models/vae/README.md
 .DS_Store
 Thumbs.db
 
+tests/test_ddpm_interpolation.py
+.opencode

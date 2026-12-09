@@ -1,0 +1,35 @@
+# Spec kiểm tra smoke test và đo tốc độ sinh cho DDPM trên Fashion-MNIST
+# Dùng cố định selected baseline: configs/ddpm/fashion_mnist/base.yaml (BASE-ONLY CONFIG PROTOCOL)
+
+dataset: fashion_mnist
+precision: fp32
+batch_sizes: [1, 64]
+warmup: 1
+repeats: 5
+seed: 0
+
+smoke:
+  batch_sizes: [1, 4]
+  warmup: 1
+  repeats: 2
+  num_quality_images: 200
+
+targets:
+  - model: ddpm
+    checkpoint: outputs/checkpoints/ddpm/fashion_mnist/ddpm_fashion_mnist_base/checkpoint_selected.pt
+    run_name: ddpm_fashion_mnist_base
+    label: ddim100
+    warmup: 1
+    repeats: 5
+    sample_kwargs: {sampler: ddim, steps: 100}
+    trainer_config: configs/ddpm/fashion_mnist/base.yaml
+
+  - model: ddpm
+    checkpoint: outputs/checkpoints/ddpm/fashion_mnist/ddpm_fashion_mnist_base/checkpoint_selected.pt
+    run_name: ddpm_fashion_mnist_base
+    label: ddpm500
+    comparison: sampler
+    warmup: 1
+    repeats: 1
+    sample_kwargs: {sampler: ddpm, steps: 500}
+    trainer_config: configs/ddpm/fashion_mnist/base.yaml
