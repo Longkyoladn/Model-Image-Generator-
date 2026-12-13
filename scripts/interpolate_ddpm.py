@@ -21,57 +21,43 @@ if str(PROJECT_ROOT) not in sys.path:
 
 import torch  # noqa: E402
 
+from evaluation.interpolation import linear_interpolate, slerp  # noqa: E402
 from scripts.render_samples import figure_dir, save_grid  # noqa: E402
 from src.interface import load_model  # noqa: E402
 from src.models.ddpm.model import DDPMModel  # noqa: E402
+
+
+def _prepare_noise_endpoints(
+    z1: torch.Tensor,
+    z2: torch.Tensor,
+    steps: int,
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """Kiểm tra đầu vào và bỏ chiều batch=1 cho cặp tensor nhiễu DDPM (1, C, H, W)."""
+    if steps < 2:
+        raise ValueError(f"interpolation_steps phải >= 2, nhận {steps}")
+    if z1.shape != z2.shape:
+        raise ValueError(f"Shape của z1 {tuple(z1.shape)} và z2 {tuple(z2.shape)} phải giống nhau.")
+    if z1.ndim == 4 and z1.shape[0] == 1:
+        z1 = z1.squeeze(0)
+        z2 = z2.squeeze(0)
+    return z1.float(), z2.float()
 
 
 def slerp_noise(
     z1: torch.Tensor,
     z2: torch.Tensor,
     steps: int = 10,
-    eps: float = 1e-6,
+    eps: float = 1e-7,
 ) -> torch.Tensor:
-    """Nội suy cầu SLERP đúng công thức mục 2.2 của evaluation/interpolation_spec.md."""
-    if steps < 2:
-        raise ValueError(f"interpolation_steps phải >= 2, nhận {steps}")
-    if z1.shape != z2.shape:
-        raise ValueError(f"Shape của z1 {tuple(z1.shape)} và z2 {tuple(z2.shape)} phải giống nhau.")
-
-    single_shape = z1.shape[1:] if z1.ndim == 4 and z1.shape[0] == 1 else z1.shape
-    v1 = z1.reshape(-1).float()
-    v2 = z2.reshape(-1).float()
-
-    n1 = torch.linalg.vector_norm(v1)
-    n2 = torch.linalg.vector_norm(v2)
-    cos_omega = torch.clamp(torch.dot(v1, v2) / torch.clamp(n1 * n2, min=eps), -1.0, 1.0)
-    omega = torch.acos(cos_omega)
-    sin_omega = torch.sin(omega)
-
-    alphas = torch.linspace(0.0, 1.0, steps, device=z1.device, dtype=torch.float32)
-    if float(omega.abs().item()) < eps or float(sin_omega.abs().item()) < eps:
-        interp = (1.0 - alphas[:, None]) * v1[None, :] + alphas[:, None] * v2[None, :]
-    else:
-        w1 = torch.sin((1.0 - alphas) * omega) / sin_omega
-        w2 = torch.sin(alphas * omega) / sin_omega
-        interp = w1[:, None] * v1[None, :] + w2[:, None] * v2[None, :]
-
-    return interp.reshape(steps, *single_shape).to(dtype=torch.float32)
+    """Nội suy cầu SLERP dùng chung hàm `slerp` từ `evaluation/interpolation.py` (mục 2.2 spec)."""
+    x1, x2 = _prepare_noise_endpoints(z1, z2, steps)
+    return slerp(x1, x2, steps=steps, eps=eps).to(dtype=torch.float32)
 
 
 def lerp_noise(z1: torch.Tensor, z2: torch.Tensor, steps: int = 10) -> torch.Tensor:
-    """Nội suy tuyến tính cùng shape và hai đầu mút với slerp_noise()."""
-    if steps < 2:
-        raise ValueError(f"interpolation_steps phải >= 2, nhận {steps}")
-    if z1.shape != z2.shape:
-        raise ValueError(f"Shape của z1 {tuple(z1.shape)} và z2 {tuple(z2.shape)} phải giống nhau.")
-
-    single_shape = z1.shape[1:] if z1.ndim == 4 and z1.shape[0] == 1 else z1.shape
-    alphas = torch.linspace(0.0, 1.0, steps, device=z1.device, dtype=torch.float32)
-    v1 = z1.reshape(-1).float()
-    v2 = z2.reshape(-1).float()
-    interp = (1.0 - alphas[:, None]) * v1[None, :] + alphas[:, None] * v2[None, :]
-    return interp.reshape(steps, *single_shape)
+    """Nội suy tuyến tính LERP dùng chung hàm `linear_interpolate` từ `evaluation/interpolation.py`."""
+    x1, x2 = _prepare_noise_endpoints(z1, z2, steps)
+    return linear_interpolate(x1, x2, steps=steps).to(dtype=torch.float32)
 
 
 def render_interpolation(
