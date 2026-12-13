@@ -14,7 +14,7 @@ smoke:
 
 targets:
   - model: vae
-    checkpoint: outputs/checkpoints/celeba/vae/vae_celeba_full/best.pt
+    checkpoint: outputs/checkpoints/vae/celeba/vae_celeba_full/best.pt
     run_name: vae_celeba_full
     trainer_config: configs/vae/celeba/base.yaml
     quality: outputs/metrics/quality/celeba__vae__vae_celeba_full.json

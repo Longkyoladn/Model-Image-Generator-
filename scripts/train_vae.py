@@ -172,7 +172,10 @@ def main() -> None:
     )
     parser.add_argument("--run-name", default=None)
     parser.add_argument("--resume", default=None, help="Đường dẫn file checkpoint (.pt) để tiếp tục huấn luyện.")
-    parser.add_argument("--checkpoint-dir", default="outputs/checkpoints")
+    parser.add_argument(
+        "--checkpoint-dir", default="outputs/checkpoints",
+        help="Thư mục gốc checkpoint; VAE ghi vào <root>/vae/<dataset>/<run_name>/.",
+    )
     parser.add_argument("--metrics-dir", default="outputs/metrics")
     parser.add_argument("--figures-dir", default="outputs/figures")
     parser.add_argument("--eval-config", default="configs/eval/fid.yaml")
@@ -248,7 +251,7 @@ def main() -> None:
     first_imgs = first_batch[0] if isinstance(first_batch, (list, tuple)) else first_batch
     fixed_real = first_imgs[: min(8, first_imgs.shape[0])].detach().clone()
 
-    ckpt_save_dir = Path(args.checkpoint_dir) / dataset / "vae" / run_name
+    ckpt_save_dir = Path(args.checkpoint_dir) / "vae" / dataset / run_name
     fig_save_dir = figure_dir(args.figures_dir, dataset, "vae", run_name)
     if not args.smoke:
         ckpt_save_dir.mkdir(parents=True, exist_ok=True)

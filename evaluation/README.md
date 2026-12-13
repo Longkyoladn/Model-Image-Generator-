@@ -116,7 +116,7 @@ Lệnh trên lưu:
 - **Cho VAE** (4 hàng: SLERP/LERP trên prior $z$ + SLERP/LERP giữa $\mu_1, \mu_2$ của 2 ảnh test thật):
   ```bash
   python scripts/interpolate_vae.py \
-    --checkpoint outputs/checkpoints/cifar10/vae/vae_cifar10_full/best.pt \
+    --checkpoint outputs/checkpoints/vae/cifar10/vae_cifar10_full/best.pt \
     --dataset cifar10 \
     --run-name vae_cifar10_full \
     --device cuda
