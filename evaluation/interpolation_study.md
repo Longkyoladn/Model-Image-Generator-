@@ -21,9 +21,3 @@ LPIPS diversity hiện có trong repo.
 
 Mở `notebooks/04_interpolation_study.ipynb` trên Colab, kết nối Drive, chỉnh
 đường dẫn repo/checkpoint rồi bật `TRUST_CHECKPOINTS` và `RUN_STUDY`.
-
-## Kết quả kiểm tra
-
-Trước khi xóa các file test theo yêu cầu, toàn bộ 19 test CPU tensor/mock và
-kiểm tra tĩnh đã đạt, không có test bị skip. Không chạy model thật, GPU,
-training hoặc pretrained LPIPS; kết quả này không thay thế kiểm chứng trên Colab.
