@@ -42,7 +42,7 @@ except ImportError:
     clean_fid = None
 
 NON_PNG_IMAGE_EXTS = {".jpg", ".jpeg", ".webp", ".bmp", ".tif", ".tiff"}
-DEFAULT_FMNIST_CNN_CKPT = ROOT / "outputs" / "checkpoints" / "fashion_mnist_cnn.pt"
+DEFAULT_FMNIST_CNN_CKPT = ROOT / "outputs" / "checkpoints" / "cnn" / "fashion_mnist_cnn.pt"
 
 EXPECTED_SPLIT_COUNTS = {
     ("celeba", "train"): 162770,
@@ -466,7 +466,7 @@ def calculate_fashion_mnist_custom_fid(
     fid_custom_floor = float(calculate_fid_from_features(c_train[train_floor_idx], c_test))
 
     cnn_meta = {
-        "checkpoint": "outputs/checkpoints/fashion_mnist_cnn.pt",
+        "checkpoint": "outputs/checkpoints/cnn/fashion_mnist_cnn.pt",
         "checkpoint_hash": ckpt_hash,
         "architecture": payload.get("architecture", ARCHITECTURE_DESC),
         "feature_dim": int(payload.get("feature_dim", 128)),

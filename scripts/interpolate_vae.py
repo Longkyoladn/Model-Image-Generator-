@@ -2,7 +2,7 @@
 
 Sử dụng:
     python scripts/interpolate_vae.py \
-        --checkpoint outputs/checkpoints/cifar10/vae/vae_cifar10_full/best.pt \
+        --checkpoint outputs/checkpoints/vae/cifar10/vae_cifar10_full/best.pt \
         --dataset cifar10 \
         --run-name vae_cifar10_full \
         --output-dir outputs/figures \

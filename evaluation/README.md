@@ -91,7 +91,7 @@ python evaluation/run_quality.py \
 1. `outputs/metrics/quality/<dataset>__<model>__<run_name>[__<label>].json` (`kind = "quality"`).
 2. `outputs/metrics/real_baseline/<dataset>.json` (`kind = "real_baseline"`, gồm `fid_floor` và `lpips_real`).
 3. `outputs/figures/<dataset>/<model>__<run_name>[__<label>]/nearest_neighbor.png` (lưới 32 ảnh sinh × 3 ảnh train gần nhất trong không gian đặc trưng Inception, tận dụng thẳng feature đã tính nên không tốn thời gian trích lại; tắt bằng `--no-nearest-neighbor`).
-4. **Riêng với `fashion_mnist`**: Nếu đã có checkpoint `outputs/checkpoints/fashion_mnist_cnn.pt`, script tự động tính thêm bộ chỉ số FID trên đặc trưng 128-d của CNN chuyên biệt (`fid_custom_train_50k`, `fid_custom_train_10k`, `fid_custom_test_10k_mean`, `fid_custom_test_10k_std` và `fid_custom_floor` trong `real_baseline`) kèm thông tin kiến trúc và `test_acc` của CNN.
+4. **Riêng với `fashion_mnist`**: Nếu đã có checkpoint `outputs/checkpoints/cnn/fashion_mnist_cnn.pt`, script tự động tính thêm bộ chỉ số FID trên đặc trưng 128-d của CNN chuyên biệt (`fid_custom_train_50k`, `fid_custom_train_10k`, `fid_custom_test_10k_mean`, `fid_custom_test_10k_std` và `fid_custom_floor` trong `real_baseline`) kèm thông tin kiến trúc và `test_acc` của CNN.
 
 ---
 
@@ -104,7 +104,7 @@ python src/fashion_mnist_cnn.py --epochs 10 --device cuda
 ```
 
 Lệnh trên lưu:
-- Trọng số & metadata kiến trúc tại `outputs/checkpoints/fashion_mnist_cnn.pt`.
+- Trọng số & metadata kiến trúc tại `outputs/checkpoints/cnn/fashion_mnist_cnn.pt`.
 - Báo cáo độ chính xác (`best_val_acc`, `test_acc`) tại `outputs/metrics/fashion_mnist_cnn_info.json`.
 
 ---
@@ -116,7 +116,7 @@ Lệnh trên lưu:
 - **Cho VAE** (4 hàng: SLERP/LERP trên prior $z$ + SLERP/LERP giữa $\mu_1, \mu_2$ của 2 ảnh test thật):
   ```bash
   python scripts/interpolate_vae.py \
-    --checkpoint outputs/checkpoints/cifar10/vae/vae_cifar10_full/best.pt \
+    --checkpoint outputs/checkpoints/vae/cifar10/vae_cifar10_full/best.pt \
     --dataset cifar10 \
     --run-name vae_cifar10_full \
     --device cuda

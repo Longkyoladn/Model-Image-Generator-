@@ -367,6 +367,7 @@ InceptionV3 được train trên ảnh màu tự nhiên nên feature cho ảnh q
 - Cài training loop, checkpoint/resume và lưu ảnh quá trình denoising.
 - Cài sampler DDPM và DDIM. Sampling script hỗ trợ seed, batch, số ảnh, loại sampler và số sampling step.
 - Chọn config/noise schedule theo quy trình mục 2.3 cho từng dataset.
+- Số bước huấn luyện thực tế trên **Fashion-MNIST**: chỉ sử dụng **45k bước cập nhật tham số** (`45.000` steps).
 - Làm latent interpolation cho DDPM: nội suy noise ban đầu x_T bằng slerp, sinh bằng DDIM η = 0 để kết quả tất định.
 
 #### Chi phí tính toán

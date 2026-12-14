@@ -52,7 +52,7 @@ def main() -> None:
     parser.add_argument(
         "--fmnist-cnn-ckpt",
         default=str(DEFAULT_FMNIST_CNN_CKPT),
-        help="Checkpoint CNN đặc trưng riêng cho Fashion-MNIST (mặc định: outputs/checkpoints/fashion_mnist_cnn.pt)",
+        help="Checkpoint CNN đặc trưng riêng cho Fashion-MNIST (mặc định: outputs/checkpoints/cnn/fashion_mnist_cnn.pt)",
     )
     args = parser.parse_args()
 

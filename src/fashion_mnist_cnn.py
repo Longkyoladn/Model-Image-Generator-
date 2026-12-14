@@ -292,7 +292,7 @@ def build_dataloaders(
 
 
 def train_and_save(
-    checkpoint_path: str | Path = "outputs/checkpoints/fashion_mnist_cnn.pt",
+    checkpoint_path: str | Path = "outputs/checkpoints/cnn/fashion_mnist_cnn.pt",
     epochs: int = 10,
     lr: float = 1e-3,
     device: str | torch.device = "cpu",
@@ -338,7 +338,7 @@ if __name__ == "__main__":
     import argparse
 
     parser = argparse.ArgumentParser(description="Huấn luyện CNN phân loại Fashion-MNIST (trích xuất feature 128-d).")
-    parser.add_argument("--checkpoint", default="outputs/checkpoints/fashion_mnist_cnn.pt")
+    parser.add_argument("--checkpoint", default="outputs/checkpoints/cnn/fashion_mnist_cnn.pt")
     parser.add_argument("--info-json", default="outputs/metrics/fashion_mnist_cnn_info.json")
     parser.add_argument("--epochs", type=int, default=10)
     parser.add_argument("--lr", type=float, default=1e-3)

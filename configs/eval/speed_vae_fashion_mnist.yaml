@@ -14,7 +14,7 @@ smoke:
 
 targets:
   - model: vae
-    checkpoint: outputs/checkpoints/fashion_mnist/vae/vae_fashion_mnist_full/best.pt
+    checkpoint: outputs/checkpoints/vae/fashion_mnist/vae_fashion_mnist_full/best.pt
     run_name: vae_fashion_mnist_full
     trainer_config: configs/vae/fashion_mnist/base.yaml
     quality: outputs/metrics/quality/fashion_mnist__vae__vae_fashion_mnist_full.json

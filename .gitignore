@@ -16,15 +16,15 @@ datasets/raw/
 *.pkl
 *.npy
 
-# Model Checkpoints & Large weights (Chỉ cho phép best.pt chính thức và fashion_mnist_cnn.pt)
+# Large weights (Không commit file trọng số thừa; chỉ cho phép best.pt chính thức của VAE và fashion_mnist_cnn.pt)
 *.pt
 *.pth
 *.ckpt
 *.onnx
 outputs/checkpoints/**/checkpoint_ep*.pt
 outputs/checkpoints/**/last.pt
-!outputs/checkpoints/*/*/vae_*_full/best.pt
-!outputs/checkpoints/fashion_mnist_cnn.pt
+!outputs/checkpoints/vae/*/vae_*_full/best.pt
+!outputs/checkpoints/cnn/fashion_mnist_cnn.pt
 
 # Reference real images for evaluation (Mục 2.6 / 3.1)
 outputs/reference/
@@ -61,3 +61,5 @@ src/models/vae/README.md
 .DS_Store
 Thumbs.db
 
+tests/test_ddpm_interpolation.py
+.opencode

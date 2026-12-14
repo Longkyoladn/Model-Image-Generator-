@@ -28,9 +28,14 @@ Cả 3 mô hình đều phải thực hiện cả hai phương pháp để so s�
    $$z(\alpha) = (1 - \alpha) z_1 + \alpha z_2$$
 
 2. **Nội suy cầu (SLERP - Spherical Linear Interpolation)**:
-   Do không gian Gaussian nhiều chiều $\mathcal{N}(0, I)$ có mật độ xác suất tập trung chủ yếu trên mặt cầu bán kính $\sqrt{d}$ (hiện tượng Gaussian Annulus / Sphere), SLERP giúp bảo toàn độ dài vector ẩn $z$ và cho chất lượng ảnh trung gian mượt mà, tự nhiên hơn:
-   $$z(\alpha) = \frac{\sin((1 - \alpha)\Omega)}{\sin\Omega} z_1 + \frac{\sin(\alpha\Omega)}{\sin\Omega} z_2$$
-   với $\Omega = \arccos\left(\frac{z_1 \cdot z_2}{\|z_1\|_2 \|z_2\|_2}\right)$. Nếu $z_1$ và $z_2$ gần như trùng nhau ($\Omega \approx 0$), chuyển về LERP.
+   Do không gian Gaussian nhiều chiều $\mathcal{N}(0, I)$ có mật độ xác suất tập trung chủ yếu trên mặt cầu bán kính $\sqrt{d}$ (hiện tượng Gaussian Annulus / Sphere), SLERP giúp bảo toàn độ dài vector ẩn $z$ và cho chất lượng ảnh trung gian mượt mà, tự nhiên hơn.
+
+   Theo công thức SLERP chuẩn hóa triển khai thống nhất trong `evaluation/interpolation.py` (dùng chung cho cả VAE, DCGAN và DDPM), ta chuẩn hóa hướng lên mặt cầu đơn vị trước khi nội suy góc rồi nội suy tuyến tính bán kính:
+   $$u_1 = \frac{z_1}{\|z_1\|_2 + \varepsilon}, \qquad u_2 = \frac{z_2}{\|z_2\|_2 + \varepsilon}, \qquad \Omega = \arccos\!\big(\text{clip}(u_1 \cdot u_2,\,-1,\,1)\big)$$
+   $$z(\alpha) = \left[\frac{\sin((1 - \alpha)\Omega)}{\sin\Omega}\, u_1 + \frac{\sin(\alpha\Omega)}{\sin\Omega}\, u_2\right] \cdot \Big((1 - \alpha)\|z_1\|_2 + \alpha\|z_2\|_2\Big)$$
+   - Khi $\|z_1\|_2 = \|z_2\|_2$, công thức trên rút gọn trùng khớp hoàn toàn với dạng SLERP cổ điển $z(\alpha) = \frac{\sin((1 - \alpha)\Omega)}{\sin\Omega} z_1 + \frac{\sin(\alpha\Omega)}{\sin\Omega} z_2$.
+   - Khi $\|z_1\|_2 \neq \|z_2\|_2$ (chẳng hạn cặp vector $\mu_1, \mu_2$ từ VAE Encoder), việc tách hướng chuẩn hóa và nội suy tuyến tính bán kính giúp giữ tốc độ quay góc đều và tránh biến dạng quỹ đạo elip.
+   - Nếu hai vector gần song song hoặc ngược hướng suy biến ($|\Omega| < \varepsilon$ hoặc $|\sin\Omega| < \varepsilon$), tự động lùi về LERP.
 
 ---
 
@@ -52,7 +57,7 @@ VAE có cả Encoder $q_\phi(z|x)$ và Decoder $p_\theta(x|z)$, do đó cần th
 
 ### 3.3. Đối với DDPM (Long)
 * Lấy 2 điểm nhiễu ban đầu $x_T^{(1)}, x_T^{(2)} \sim \mathcal{N}(0, I)$ theo seed 42 và 100.
-* Nội suy trên không gian nhiễu ban đầu bằng SLERP: $x_T(\alpha) = \text{SLERP}(x_T^{(1)}, x_T^{(2)}, \alpha)$.
+* Nội suy trên không gian nhiễu ban đầu bằng cùng hàm `slerp` / `linear_interpolate` từ `evaluation/interpolation.py`: $x_T(\alpha) = \text{SLERP}(x_T^{(1)}, x_T^{(2)}, \alpha)$.
 * Dùng **DDIM với $\eta = 0$** (100 bước) để khử nhiễu từ $x_T(\alpha) \to x_0(\alpha)$.
 * *Lưu ý*: Bắt buộc dùng DDIM $\eta = 0$ (deterministic) để đường đi nội suy liên tục và không bị nhiễu loạn ngẫu nhiên ở mỗi bước khử nhiễu.
 

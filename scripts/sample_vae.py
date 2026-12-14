@@ -2,7 +2,7 @@
 
 Sử dụng:
     python scripts/sample_vae.py \
-        --checkpoint outputs/checkpoints/cifar10/vae/vae_cifar10_full/best.pt \
+        --checkpoint outputs/checkpoints/vae/cifar10/vae_cifar10_full/best.pt \
         --num-samples 50000 \
         --seed 42 \
         --output-dir outputs/samples/cifar10/vae/vae_base

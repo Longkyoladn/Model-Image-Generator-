@@ -14,7 +14,7 @@ smoke:
 
 targets:
   - model: vae
-    checkpoint: outputs/checkpoints/cifar10/vae/vae_cifar10_full/best.pt
+    checkpoint: outputs/checkpoints/vae/cifar10/vae_cifar10_full/best.pt
     run_name: vae_cifar10_full
     trainer_config: configs/vae/cifar10/base.yaml
     quality: outputs/metrics/quality/cifar10__vae__vae_cifar10_full.json
