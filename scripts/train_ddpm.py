@@ -322,6 +322,7 @@ def run_training(
     sample_every: int | None = None,
     eval_every: int | None = None,
     output_root: str | Path | None = None,
+    metrics_root: str | Path | None = None,
     temporary_sample_root: str | Path | None = None,
     fid_cache_dir: str | Path | None = None,
 ) -> dict[str, Any]:
@@ -353,6 +354,7 @@ def run_training(
     set_global_seed(seed)
 
     root_out = Path(output_root) if output_root is not None else (ROOT / "outputs")
+    resolved_metrics_root = Path(metrics_root) if metrics_root is not None else (root_out / "metrics")
     ckpt_dir = root_out / "checkpoints" / "ddpm" / dataset_name / resolved_run_name
     ckpt_dir.mkdir(parents=True, exist_ok=True)
     history_path = ckpt_dir / "history.jsonl"
@@ -552,7 +554,7 @@ def run_training(
             checkpoint_name=selected_ckpt.name,
             num_samples=num_samples_by_stage[stage],
         )
-        run_metadata_path = _write_json_atomic(root_out / "metrics" / "runs" / f"{resolved_run_name}.json", run_meta)
+        run_metadata_path = _write_json_atomic(resolved_metrics_root / "runs" / f"{resolved_run_name}.json", run_meta)
         _write_json_atomic(ckpt_dir / "run_metadata.json", run_meta)
     else:
         # Pilot chỉ phục vụ sanity-check, tuyệt đối không ghi KID proxy hay official run/quality JSON

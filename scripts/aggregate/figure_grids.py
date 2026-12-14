@@ -12,14 +12,19 @@ from scripts.aggregate.records import ResultRow
 def find_figure(figures_dir: Path, row: ResultRow, name: str) -> Path | None:
     """Ảnh `<name>.png` của dòng: ưu tiên thư mục có label (biến thể sampler), sau đó thư mục chung của run.
 
-    VAE/DCGAN không có label nên chỉ có thư mục chung; interpolation và
-    nearest-neighbor của DDPM cũng thường lưu ở thư mục chung của run.
+    Hỗ trợ cả bố cục cục bộ (`figures/<dataset>/<model>__...`) và bố cục Drive tách theo mô hình
+    (`figures/{VAE,DCGAN,ddpm}/<dataset>/<model>__...`).
     """
-    base = figures_dir / row.dataset
+    bases = [figures_dir / row.dataset]
+    for model_dir in dict.fromkeys((row.model, row.display_model, row.model.upper())):
+        if model_dir:
+            bases.append(figures_dir / model_dir / row.dataset)
+
     candidates = []
-    if row.label:
-        candidates.append(base / f"{row.model}__{row.run_name}__{row.label}" / f"{name}.png")
-    candidates.append(base / f"{row.model}__{row.run_name}" / f"{name}.png")
+    for base in bases:
+        if row.label:
+            candidates.append(base / f"{row.model}__{row.run_name}__{row.label}" / f"{name}.png")
+        candidates.append(base / f"{row.model}__{row.run_name}" / f"{name}.png")
     return next((c for c in candidates if c.exists()), None)
 
 
