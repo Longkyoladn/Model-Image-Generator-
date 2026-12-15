@@ -84,15 +84,17 @@ Khi gọi `build_dataloader(config_path, split="train"|"val"|"test")`, module s�
 ## 4. Hướng dẫn nạp dữ liệu trên Google Colab / Kaggle
 
 ### Thư mục Google Drive chung của nhóm (Được tạo bởi Lâm):
-- **Link thư mục Google Drive chứa CelebA**: [Celebs_Zip_Data](https://drive.google.com/drive/folders/1yXu8NLNHrcflUo7lwAjjSvzFua72vlzx)
-*(Chứa file nén `archive (2).zip` gồm ảnh và đầy đủ file phân chia dữ liệu, nhãn thuộc tính)*
+- **Link dữ liệu dùng chung**: [Google Drive của nhóm](https://drive.google.com/drive/folders/1yXu8NLNHrcf1Uo7lwAjjSvzEuaZ2vLzx?usp=sharing).
+- Notebook 01–03 nhận thư mục chứa file nén qua biến môi trường `DRIVE_DATA_ZIP_DIR`. Nếu không đặt, giữ mặc định cũ: `<DRIVE_PROJECT_ROOT>/Data_Zip`.
+- Tên file mặc định: CelebA `archive (2).zip`, CIFAR-10 `cifar-10-python.tar.gz`, Fashion-MNIST `fashion_mnist.zip`. Đây là tên notebook mong đợi, không phải danh sách nội dung Drive đã được xác minh; nếu khác, dùng các biến đường dẫn riêng bên dưới.
+- **Chỉ đọc file nén từ Drive**; giải nén/chuẩn bị dữ liệu tại `/content/Model-Image-Generator-/datasets/raw/<dataset>/`. Giữ nguyên checkpoint/output trên Drive, không đổi `DRIVE_PROJECT_ROOT` để chọn nguồn dữ liệu.
 
 ---
 
 ### Khi chạy trên Google Colab:
 
 #### A. Với Fashion-MNIST và CIFAR-10:
-Hai bộ này tự động tải về máy ảo Colab:
+Loader có thể tự tải hai bộ này về máy ảo Colab. Notebook cũng hỗ trợ file nén trên Drive theo cấu hình ở mục B (notebook DDPM hiện yêu cầu ZIP Fashion-MNIST nếu chưa có IDX cục bộ):
 ```python
 from datasets.preprocessing.builder import build_dataloader
 
@@ -102,26 +104,31 @@ train_loader, _ = build_dataloader("configs/datasets_config/fashion_mnist.yaml",
 train_loader, _ = build_dataloader("configs/datasets_config/cifar10.yaml", split="train", batch_size=64)
 ```
 
-#### B. Với CelebA (Thực hiện tuần tự 2 bước):
+#### B. Dùng file nén trên Drive cho notebook 01–03:
 
 **Bước 1:** Thêm lối tắt vào Google Drive (Chỉ làm 1 lần duy nhất, tốn 5 giây):
-1. Click vào link Drive CelebA: [Celebs_Zip_Data](https://drive.google.com/drive/folders/1yXu8NLNHrcf1Uo7lwAjjSvzEuaZ2vLzx)
-2. Chuột phải vào thư mục `Celebs_Zip_Data` → Chọn **"Thêm lối tắt vào Drive" (Add shortcut to Drive)**.
+1. Mở [thư mục dữ liệu chung](https://drive.google.com/drive/folders/1yXu8NLNHrcf1Uo7lwAjjSvzEuaZ2vLzx?usp=sharing) bằng tài khoản dùng cho Colab; tài khoản cần có quyền đọc.
+2. Chọn **"Thêm lối tắt vào Drive" (Add shortcut to Drive)** → **My Drive**. Ví dụ đặt tên lối tắt là `Celebs_Zip_Data`; nếu tên hoặc thư mục con khác, dùng đúng đường dẫn hiển thị trong Drive đã mount.
 
-**Bước 2:** Mở Notebook Colab lên để Train:
-Tạo 1 cell đầu tiên và chạy đoạn lệnh sau (giải nén siêu tốc ~15 giây):
+**Bước 2:** Mount Drive ở cell thiết lập notebook, sau đó thêm cell sau **trước cell cấu hình**:
 ```python
-# 1. Kết nối Google Drive vào Colab
-from google.colab import drive
-drive.mount('/content/drive')
+import os
+from pathlib import Path
 
-# 2. Giải nén sang ổ SSD tạm thời của Colab
-!mkdir -p /content/celeba
-!unzip -q "/content/drive/MyDrive/Celebs_Zip_Data/archive (2).zip" -d "/content/celeba"
-!ls -la /content/celeba
+# Thay bằng thư mục thực sự chứa các file nén trong Drive đã mount.
+zip_dir = Path("/content/drive/MyDrive/Celebs_Zip_Data")
+assert zip_dir.is_dir(), f"Kiểm tra lối tắt và quyền đọc: {zip_dir}"
+os.environ["DRIVE_DATA_ZIP_DIR"] = str(zip_dir)
+
+# Nếu tên file hoặc vị trí khác mặc định, đặt riêng file cần dùng:
+# os.environ["CELEBA_ARCHIVE_PATH"] = str(zip_dir / "archive (2).zip")
+# os.environ["CIFAR10_ARCHIVE_PATH"] = str(zip_dir / "cifar-10-python.tar.gz")
+# os.environ["FASHION_MNIST_ARCHIVE_PATH"] = str(zip_dir / "fashion_mnist.zip")
 ```
 
-**Bước 3:** Nạp dữ liệu CelebA vào mô hình:
+Chạy cell cấu hình rồi cell chuẩn bị dữ liệu của notebook. CelebA/Fashion-MNIST được giải nén dưới `/content/Model-Image-Generator-/datasets/raw/`; CIFAR-10 được sao chép archive về đó rồi torchvision giải nén khi nạp loader. Các đường dẫn `raw_dir` mặc định trong YAML khớp vị trí này, không cần sửa sang Drive. Mất runtime thì cần chuẩn bị lại dữ liệu; checkpoint/output vẫn theo cơ chế Drive hiện có (VAE chỉ sao lưu khi bật `BACKUP_TO_DRIVE`).
+
+**Bước 3:** Nạp dữ liệu CelebA sau khi chuẩn bị:
 ```python
 from datasets.preprocessing.builder import build_dataloader
 

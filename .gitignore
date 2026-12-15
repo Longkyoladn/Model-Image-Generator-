@@ -16,26 +16,68 @@ datasets/raw/
 *.pkl
 *.npy
 
-#Large weights (Không commit file trọng số)
+#Large weights & generated outputs (Không commit kết quả chạy để tránh xung đột khi tái lập)
 *.pth
 *.ckpt
 *.onnx
-outputs/checkpoints/**/checkpoint_ep*.pt
-outputs/checkpoints/**/last.pt
-!outputs/checkpoints/*/*/vae_*_full/best.pt
+outputs/checkpoints/*
+!outputs/checkpoints/.gitkeep
+!outputs/checkpoints/DCGAN/
+outputs/checkpoints/DCGAN/*
+!outputs/checkpoints/DCGAN/.gitkeep
+!outputs/checkpoints/ddpm/
+outputs/checkpoints/ddpm/*
+!outputs/checkpoints/ddpm/.gitkeep
+!outputs/checkpoints/VAE/
+outputs/checkpoints/VAE/*
+!outputs/checkpoints/VAE/.gitkeep
 !outputs/checkpoints/fashion_mnist_cnn.pt
 
 # Reference real images for evaluation (Mục 2.6 / 3.1)
-outputs/reference/
+outputs/reference/*
+!outputs/reference/.gitkeep
 data/reference/
 datasets/reference/
 
-# Generated samples from experimental runs (Tuyệt đối không commit theo Mục 5)
+# Generated samples, figures, manifests, metrics from experimental runs
 outputs/samples/*
 !outputs/samples/.gitkeep
+outputs/figures/*
+!outputs/figures/DCGAN/
+outputs/figures/DCGAN/*
+!outputs/figures/DCGAN/.gitkeep
+!outputs/figures/ddpm/
+outputs/figures/ddpm/*
+!outputs/figures/ddpm/.gitkeep
+!outputs/figures/VAE/
+outputs/figures/VAE/*
+!outputs/figures/VAE/.gitkeep
+outputs/manifests/*
+!outputs/manifests/sampling/
+outputs/manifests/sampling/*
+!outputs/manifests/sampling/.gitkeep
+outputs/metrics/*
+!outputs/metrics/.gitkeep
+!outputs/metrics/DCGAN/
+outputs/metrics/DCGAN/*
+!outputs/metrics/DCGAN/.gitkeep
+!outputs/metrics/ddpm/
+outputs/metrics/ddpm/*
+!outputs/metrics/ddpm/.gitkeep
+!outputs/metrics/VAE/
+outputs/metrics/VAE/*
+!outputs/metrics/VAE/.gitkeep
+!outputs/metrics/summary/
+outputs/metrics/summary/*
+!outputs/metrics/summary/.gitkeep
+outputs/data_analysis/
+outputs/_ddpm_work/
 
 # Evaluation caches & temporary smoke outputs (Tuyệt đối không commit theo Mục 5)
-outputs/cache/
+outputs/cache/*
+!outputs/cache/fid/
+outputs/cache/fid/*
+!outputs/cache/fid/.gitkeep
 smoke_out/
 nul
 
