@@ -21,21 +21,30 @@ Nội suy trong không gian ẩn (latent space) nhằm kiểm tra tính liên t�
   * Điểm kết thúc ($z_2$): Lấy từ `seed = 100`.
   * Mọi mô hình phải dùng cùng danh sách cặp seed này để kết quả so sánh được trực quan trên cùng layout.
 
-### 2.2. Hai phương pháp nội suy
-Cả 3 mô hình đều phải thực hiện cả hai phương pháp để so sánh:
+### 2.2. Ba phương pháp nội suy
+Trong quy chuẩn thực nghiệm và nghiên cứu đánh giá nội suy độc lập (`evaluation/interpolation.py` và `evaluation/interpolation_study.py`), ba phương pháp nội suy được sử dụng để đối chiếu:
 
 1. **Nội suy tuyến tính (LERP - Linear Interpolation)**:
-   $$z(\alpha) = (1 - \alpha) z_1 + \alpha z_2$$
+   $$z_{\text{LERP}}(\alpha) = (1 - \alpha) z_1 + \alpha z_2$$
+   - Đi theo đoạn thẳng nối trực tiếp $z_1$ và $z_2$.
+   - Với hai đầu mút độc lập $z_1, z_2 \sim \mathcal{N}(0, I_D)$, phương sai bị co thành $((1 - \alpha)^2 + \alpha^2) I_D$ (tại $\alpha = 0.5$, độ dài giảm còn $\frac{1}{\sqrt{2}} \approx 0.707$ lần bán kính vỏ cầu), dễ gây lệch phân phối nghiêm trọng ở không gian chiều rất cao như DDPM.
 
 2. **Nội suy cầu (SLERP - Spherical Linear Interpolation)**:
    Do không gian Gaussian nhiều chiều $\mathcal{N}(0, I)$ có mật độ xác suất tập trung chủ yếu trên mặt cầu bán kính $\sqrt{d}$ (hiện tượng Gaussian Annulus / Sphere), SLERP giúp bảo toàn độ dài vector ẩn $z$ và cho chất lượng ảnh trung gian mượt mà, tự nhiên hơn.
 
    Theo công thức SLERP chuẩn hóa triển khai thống nhất trong `evaluation/interpolation.py` (dùng chung cho cả VAE, DCGAN và DDPM), ta chuẩn hóa hướng lên mặt cầu đơn vị trước khi nội suy góc rồi nội suy tuyến tính bán kính:
    $$u_1 = \frac{z_1}{\|z_1\|_2 + \varepsilon}, \qquad u_2 = \frac{z_2}{\|z_2\|_2 + \varepsilon}, \qquad \Omega = \arccos\!\big(\text{clip}(u_1 \cdot u_2,\,-1,\,1)\big)$$
-   $$z(\alpha) = \left[\frac{\sin((1 - \alpha)\Omega)}{\sin\Omega}\, u_1 + \frac{\sin(\alpha\Omega)}{\sin\Omega}\, u_2\right] \cdot \Big((1 - \alpha)\|z_1\|_2 + \alpha\|z_2\|_2\Big)$$
+   $$z_{\text{SLERP}}(\alpha) = \left[\frac{\sin((1 - \alpha)\Omega)}{\sin\Omega}\, u_1 + \frac{\sin(\alpha\Omega)}{\sin\Omega}\, u_2\right] \cdot \Big((1 - \alpha)\|z_1\|_2 + \alpha\|z_2\|_2\Big)$$
    - Khi $\|z_1\|_2 = \|z_2\|_2$, công thức trên rút gọn trùng khớp hoàn toàn với dạng SLERP cổ điển $z(\alpha) = \frac{\sin((1 - \alpha)\Omega)}{\sin\Omega} z_1 + \frac{\sin(\alpha\Omega)}{\sin\Omega} z_2$.
    - Khi $\|z_1\|_2 \neq \|z_2\|_2$ (chẳng hạn cặp vector $\mu_1, \mu_2$ từ VAE Encoder), việc tách hướng chuẩn hóa và nội suy tuyến tính bán kính giúp giữ tốc độ quay góc đều và tránh biến dạng quỹ đạo elip.
    - Nếu hai vector gần song song hoặc ngược hướng suy biến ($|\Omega| < \varepsilon$ hoặc $|\sin\Omega| < \varepsilon$), tự động lùi về LERP.
+
+3. **Nội suy tuyến tính chuẩn hóa phương sai (Normalized-LERP / Variance-normalized LERP)**:
+   Triển khai trong `evaluation/interpolation_study.py` (`normalized_lerp`) nhằm kiểm chứng trực tiếp nguyên nhân hình học của hiện tượng sụp đổ LERP ở chiều cao:
+   $$z_{\text{Norm-LERP}}(\alpha) = \frac{(1 - \alpha) z_1 + \alpha z_2}{\sqrt{(1 - \alpha)^2 + \alpha^2}}$$
+   - **Bảo toàn phân phối biên $\mathcal{N}(0, I_D)$:** Khi $z_1, z_2 \sim \mathcal{N}(0, I_D)$ độc lập, chia cho $\sqrt{(1 - \alpha)^2 + \alpha^2}$ khôi phục đúng phương sai đơn vị tại mọi $\alpha \in [0, 1]$, giữ điểm nội suy trên vỏ cầu phân phối chuẩn (khác với chuẩn hóa vector đơn vị $z / \|z\|_2$).
+   - **So với SLERP:** Không cần tính góc $\Omega$ hay hàm lượng giác, nhưng tốc độ quay góc không hằng định (nhanh hơn ở đoạn giữa $\alpha \approx 0.5$).
+   - **Giới hạn áp dụng:** Chỉ bảo toàn phân phối biên khi hai đầu mút độc lập (prior Gaussian); không áp dụng cho các đầu mút có tương quan mạnh (như $\mu_1, \mu_2$ từ VAE Encoder) vì có thể phóng đại biên độ lên tới $\sqrt{2}\times$.
 
 ---
 

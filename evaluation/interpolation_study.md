@@ -1,5 +1,22 @@
 # Standalone interpolation study
 
+## Ba phương pháp nội suy
+
+Với hai đầu mút độc lập $z_1, z_2 \sim \mathcal{N}(0, I_D)$ và hệ số $\alpha \in [0, 1]$ (10 bước đều), study so sánh 3 quỹ đạo trong `evaluation/interpolation.py` và `evaluation/interpolation_study.py`:
+
+1. **Nội suy tuyến tính (`lerp`)**:
+   $$z_{\text{LERP}}(\alpha) = (1 - \alpha)\, z_1 + \alpha\, z_2$$
+   Phương sai bị co thành $((1 - \alpha)^2 + \alpha^2) I_D$ (tại $\alpha = 0.5$, RMS tụt còn $\approx 0.707$), dễ rơi khỏi vỏ cầu $\mathcal{N}(0, I_D)$ ở không gian chiều cao như DDPM.
+
+2. **Nội suy cầu (`slerp`)**:
+   Với $u_k = z_k / (\|z_k\|_2 + \varepsilon)$ ($k \in \{1, 2\}$) và $\Omega = \arccos(\text{clip}(u_1 \cdot u_2, -1, 1))$:
+   $$z_{\text{SLERP}}(\alpha) = \big((1 - \alpha)\|z_1\|_2 + \alpha\|z_2\|_2\big)\,\frac{\sin((1 - \alpha)\Omega)\, u_1 + \sin(\alpha\Omega)\, u_2}{\sin\Omega}$$
+   Quay đều hướng trên mặt cầu đơn vị, nội suy tuyến tính bán kính; lùi về `lerp` khi $|\Omega| < \varepsilon$ hoặc $|\sin\Omega| < \varepsilon$.
+
+3. **Nội suy tuyến tính chuẩn hóa phương sai (`normalized_lerp`)**:
+   $$z_{\text{Norm-LERP}}(\alpha) = \frac{(1 - \alpha)\, z_1 + \alpha\, z_2}{\sqrt{(1 - \alpha)^2 + \alpha^2}}$$
+   Bảo toàn đúng phân phối chuẩn biên $\mathcal{N}(0, I_D)$ (RMS $\approx 1.0$) dọc đường đi khi $z_1, z_2$ độc lập mà không cần hàm lượng giác; tuy nhiên vận tốc góc không đều bằng `slerp`, và không đảm bảo bảo toàn phân phối cho đầu mút có tương quan (ví dụ hậu nghiệm VAE Encoder) hay tự đảm bảo ảnh sắc nét hơn.
+
 ## Metric và output
 
 Đầu vào LPIPS là ảnh float trước khi xuất PNG. Grayscale được lặp thành RGB;
